@@ -1,0 +1,17 @@
+groups:
+  - name: downtime-alerts
+    rules:
+      - alert: Website Is Down
+        expr: probe_success == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Instance {{ $labels.instance }} down"
+
+      - alert: Website is broken
+        expr: probe_http_uncompressed_body_length < 50
+        labels:
+          severity: critical
+        annotations:
+          summary: "Instance {{ $labels.instance }} is broken"

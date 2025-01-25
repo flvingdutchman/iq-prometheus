@@ -1,0 +1,45 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  group_by: ['alertname']
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 1h
+  receiver: 'telegram_vasilii'
+
+  routes:
+    - receiver: 'telegram_vasilii'
+      group_wait: 10s
+      match_re:
+        severity: critical|warning
+      continue: true
+
+    - receiver: 'telegram_vladimir'
+      group_wait: 10s
+      match_re:
+        severity: critical|warning
+      continue: true
+
+
+receivers:
+  - name: 'telegram_vasilii'
+    telegram_configs:
+      - api_url: 'https://api.telegram.org'
+        send_resolved: true
+        bot_token: <<BOT_TOKEN>>
+        chat_id: 308482785
+        message: |
+          *{{ .CommonLabels.alertname }}* ⚠️
+          *Сайт*: {{ .CommonLabels.instance }}
+
+  - name: 'telegram_vladimir'
+    telegram_configs:
+      - api_url: 'https://api.telegram.org'
+        send_resolved: true
+        bot_token: <<BOT_TOKEN>>
+        chat_id: 102291883
+        message: |
+          *{{ .CommonLabels.alertname }}* ⚠️
+          *Сайт*: {{ .CommonLabels.instance }}
+

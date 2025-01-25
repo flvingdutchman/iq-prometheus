@@ -1,0 +1,31 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'website-uptime'
+    metrics_path: /probe
+    params:
+      module: [http_2xx]  # Use the http_2xx module for basic checks
+    static_configs:
+      - targets:
+          - 'https://iq-mi.ru'
+          - 'https://iqmac.ru'
+          - 'https://iqbtc.ru'
+          - 'https://iqrepair.ru'
+          - 'https://iqright.ru'
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox-exporter:9115
+
+rule_files:
+  - 'prometheus.rules.yml'
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - 'alertmanager:9093'  # Replace with the Alertmanager address
