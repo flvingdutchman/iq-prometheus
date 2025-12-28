@@ -3,7 +3,7 @@ groups:
     rules:
       - alert: Website Is Down
         expr: probe_success == 0
-        for: 5m
+        for: 15m
         labels:
           severity: critical
         annotations:

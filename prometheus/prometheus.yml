@@ -8,11 +8,10 @@ scrape_configs:
       module: [http_2xx]  # Use the http_2xx module for basic checks
     static_configs:
       - targets:
-          - 'https://iq-mi.ru'
-          - 'https://iqmac.ru'
-          - 'https://iqbtc.ru'
-          - 'https://iqrepair.ru'
-          - 'https://iqright.ru'
+        - 'https://iq-mi.ru'
+        - 'https://iq-mi.ru/catalog/smartfony_xiaomi/xiaomi_12_12x_12_lite_12_pro_12t_12t_pro/'
+        - 'https://iqmac.ru'
+        - 'https://iqvertu.ru'
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
