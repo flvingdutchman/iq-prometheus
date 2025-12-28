@@ -2,7 +2,7 @@ groups:
   - name: downtime-alerts
     rules:
       - alert: Website Is Down
-        expr: probe_success == 0
+        expr: sum by (instance, job) (probe_success{job="website-uptime"}) == 0
         for: 15m
         labels:
           severity: critical
